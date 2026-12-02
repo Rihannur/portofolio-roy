@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Syndicate Teams | Jasa Bot Discord</title>
+  <meta name="description" content="Roy (Shadow Syndicate Teams) bikin bot Discord sesuai pesanan: bot AI multimodal dan bot custom untuk servermu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #0b0b0c;
+    }
+
+    body {
+      background: #0b0b0c;
+      color: #e4e4e7;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #fafafa;
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid #fafafa;
+      outline-offset: 4px;
+    }
+
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 24px clamp(20px, 4vw, 48px);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-left {
+      justify-self: start;
+    }
+
+    .nav-right {
+      justify-self: end;
+    }
+
+    .nav-group a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+      padding: 6px 0;
+    }
+
+    .nav-group a:hover {
+      color: #ffffff;
+    }
+
+    .brand {
+      justify-self: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 120px 24px 84px;
+      overflow: hidden;
+      border-bottom: 1px solid #1e1e22;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .hero-bg img {
+      width: min(560px, 86vw);
+      height: auto;
+      opacity: 0.24;
+      mix-blend-mode: lighten;
+      display: block;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(11, 11, 12, 0.32) 0%, rgba(11, 11, 12, 0.76) 58%, #0b0b0c 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 640px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #b4b4bc;
+      margin-bottom: 16px;
+    }
+
+    .year-2022 {
+      background: linear-gradient(90deg, #ff5e62, #f5b971, #7ec8e3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      color: #a1a1aa;
+      max-width: 48ch;
+      margin: 0 auto 28px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #fafafa;
+      color: #0b0b0c;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 14px 34px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    .band {
+      padding: clamp(52px, 7vw, 84px) 0;
+      border-bottom: 1px solid #1e1e22;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(36px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8b8b93;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ef4444;
+      display: inline-block;
+    }
+
+    h2.block-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #fafafa;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #a1a1aa;
+      margin-bottom: 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-card {
+      background: #111114;
+      border: 1px solid #222226;
+      padding: 24px;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: #36363e;
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-head h3 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #fafafa;
+    }
+
+    .status {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: #a1a1aa;
+      border: 1px solid #27272c;
+      background: #16161a;
+      padding: 2px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 14px 0 18px;
+      border-top: 1px solid #1c1c21;
+    }
+
+    .feature-list li {
+      font-size: 13.5px;
+      color: #c4c4cc;
+      padding: 8px 0;
+      border-bottom: 1px solid #1c1c21;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: #a1a1aa;
+      border: 1px solid #26262c;
+      background: #16161a;
+      padding: 3px 9px;
+    }
+
+    ol.steps {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    ol.steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid #1b1b1f;
+      color: #d4d4d8;
+      font-size: 14.5px;
+    }
+
+    ol.steps li::before {
+      content: "0" counter(step);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: #71717a;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .guarantee {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: #b4b4bc;
+      border-left: 2px solid #ef4444;
+      background: #111114;
+      padding: 10px 14px;
+      margin-top: 16px;
+    }
+
+    .promo-note {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.24);
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    ul.price-list {
+      list-style: none;
+    }
+
+    ul.price-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid #1b1b1f;
+    }
+
+    ul.price-list li strong {
+      color: #f4f4f5;
+      font-weight: 500;
+    }
+
+    ul.price-list li span {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      color: #a1a1aa;
+    }
+
+    ul.contact-list {
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    ul.contact-list li {
+      display: flex;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid #1b1b1f;
+    }
+
+    ul.contact-list span {
+      width: 110px;
+      flex-shrink: 0;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #71717a;
+    }
+
+    ul.contact-list a {
+      border-bottom: 1px solid #3f3f46;
+      padding-bottom: 2px;
+    }
+
+    ul.contact-list a:hover {
+      border-bottom-color: #ffffff;
+    }
+
+    .site-footer {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px clamp(20px, 4vw, 48px) 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #71717a;
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 20px;
+        padding: 18px 20px;
+      }
+
+      .brand {
+        flex-basis: 100%;
+        text-align: center;
+        order: -1;
+      }
+
+      .nav-group {
+        gap: 20px;
+      }
+
+      .hero {
+        padding: 136px 20px 72px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero" id="top" aria-label="Perkenalan">
+    <header class="site-header">
+      <nav class="nav-group nav-left" aria-label="Navigasi utama">
+        <a href="#bot">Bot</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#harga">Harga</a>
+      </nav>
+      <a href="#top" class="brand">Shadow Syndicate</a>
+      <div class="nav-group nav-right">
+        <a href="#kontak">Kontak</a>
+      </div>
+    </header>
+
+    <div class="hero-bg" aria-hidden="true">
+      <img src="shadow-syndicate.png" alt="">
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">SHADOW SYNDICATE TEAMS, <span class="year-2022">2022</span></p>
+      <h1>Jasa Bot Discord</h1>
+      <p class="hero-sub">Oleh Roy. Mulai Rp50rb dengan promo buka portofolio 70% untuk 5 server pertama.</p>
+      <a href="#kontak" class="cta-btn">Pesan Bot</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="band two-col">
+      <div id="bot">
+        <p class="section-kicker">Bot yang sudah jalan</p>
+        <article class="project-card">
+          <div class="project-head">
+            <h3>Bot AI Multimodal</h3>
+            <span class="status">Aktif</span>
+          </div>
+          <p>Bot asisten AI yang udah jalan stabil di Railway dengan arsitektur native Gemini SDK dan database permanen.</p>
+          <ul class="feature-list">
+            <li>Streaming jawaban real-time dengan tombol Stop, Regenerate, dan Hapus.</li>
+            <li>Bisa baca gambar, PDF, pesan suara, file kode, link web, dan transkrip YouTube.</li>
+            <li>Rotasi banyak API key otomatis, anti-limit, dan dropdown ganti model.</li>
+            <li>Memori hybrid DM dan channel di SQLite, plus persona, Google Search, dan timer pengingat.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Discord.py</span>
+            <span class="tag">Google GenAI</span>
+            <span class="tag">SQLite WAL</span>
+            <span class="tag">Railway</span>
+          </div>
+        </article>
+      </div>
+
+      <div id="layanan">
+        <p class="section-kicker">Bot sesuai pesanan</p>
+        <h2 class="block-title">Custom sesuai kebutuhan server</h2>
+        <p>Selain bot di atas, aku juga terima pembuatan bot custom sesuai kebutuhan servermu. Fiturnya bebas, bisa mencakup slash command modern, tombol interaktif, dropdown menu, pop-up form (modal), database SQLite permanen, kontrol hak akses role, integrasi API eksternal, sampai pemrosesan file atau dokumen otomatis.</p>
+        <p>Untuk lama pengerjaannya tergantung tingkat kerumitan. Kalau fiturnya cukup kompleks, estimasi waktunya bisa lebih panjang menyesuaikan proses pengerjaan dan testing.</p>
+      </div>
+    </section>
+
+    <section class="band two-col">
+      <div id="cara-kerja">
+        <p class="section-kicker">Cara kerja</p>
+        <ol class="steps">
+          <li>Ceritakan fitur yang kamu butuhin lewat Discord atau WhatsApp.</li>
+          <li>Sepakati harga promo dan estimasi waktu pengerjaan.</li>
+          <li>Bot aku kerjain dan dites bareng di server percobaan biar kelihatan hasilnya.</li>
+          <li>Beres, serah terima file atau sekalian aku bantu hosting.</li>
+        </ol>
+        <p class="guarantee">Garansi: gratis perbaikan bug selama 14 hari setelah serah terima.</p>
+      </div>
+
+      <div id="tentang">
+        <p class="section-kicker">Tentang Shadow Syndicate Teams</p>
+        <h2 class="block-title">Dikerjain sendiri di balik layar</h2>
+        <p>Shadow Syndicate Teams mulai ada di akhir 2022. Meski namanya pakai kata "Teams", di balik layar semuanya dikerjain sendiri oleh satu orang saja (Roy). Mulai dari nulis kode, testing, sampai botnya online.</p>
+        <p>Jadi kamu nggak bakal lewat admin atau calo. Langsung ngobrol sama orang yang nulis kodenya, kerja di belakang layar biar servermu jalan rapi.</p>
+      </div>
+    </section>
+
+    <section class="band two-col">
+      <div id="harga">
+        <p class="section-kicker">Harga</p>
+        <span class="promo-note">70% OFF Buka Portofolio (5 orderan pertama)</span>
+        <p>Harga di bawah sudah termasuk potongan pembukaan dari tarif normal:</p>
+        <ul class="price-list">
+          <li><strong>Fitur sederhana</strong> <span>Rp50rb sampai 100rb</span></li>
+          <li><strong>3 sampai 5 fitur</strong> <span>Rp150rb sampai 300rb</span></li>
+          <li><strong>Bot custom lengkap</strong> <span>Rp350rb sampai 500rb</span></li>
+          <li><strong>Hosting dan perawatan</strong> <span>Rp25rb sampai 50rb / bulan</span></li>
+        </ul>
+      </div>
+
+      <div id="kontak">
+        <p class="section-kicker">Kontak</p>
+        <h2 class="block-title">Pesan sekarang</h2>
+        <p>Ceritakan kebutuhan servermu. Nanti aku balas dengan penawaran harga dan estimasi pengerjaan.</p>
+        <ul class="contact-list">
+          <li><span>Discord</span> <a href="https://discord.com/users/926036921879240755" target="_blank" rel="noopener">Klik disini</a></li>
+          <li><span>WhatsApp</span> <a href="https://wa.me/62895344413535" target="_blank" rel="noopener">Klik disini</a></li>
+          <li><span>GitHub</span> <a href="https://github.com/Rihannur" target="_blank" rel="noopener">Klik disini</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Shadow Syndicate Teams</span>
+    <span>Oleh Roy</span>
+  </footer>
+
+</body>
+</html>
